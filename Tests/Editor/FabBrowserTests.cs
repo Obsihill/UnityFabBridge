@@ -11,10 +11,19 @@ namespace UnityFab.Bridge.Tests
     public sealed class FabBrowserTests
     {
         [Test]
+        public void LegacyNormalConversionOnlyInvertsGreen()
+        {
+            var pixels = new[] { new Color32(12, 0, 34, 56), new Color32(78, 127, 90, 255) };
+            FabTextures.FlipGreen(pixels);
+            Assert.AreEqual(new Color32(12, 255, 34, 56), pixels[0]);
+            Assert.AreEqual(new Color32(78, 128, 90, 255), pixels[1]);
+        }
+
+        [Test]
         public void WindowUsesCurrentTitleWithoutMenuCommand()
         {
             var window = ScriptableObject.CreateInstance<FabWindow>();
-            try { Assert.AreEqual("FabBridge", window.titleContent.text); }
+            try { Assert.AreEqual("UnityFabBridge", window.titleContent.text); }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
 

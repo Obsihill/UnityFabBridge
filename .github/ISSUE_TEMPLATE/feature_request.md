@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement to FabBridge
+about: Suggest an improvement to UnityFabBridge
 title: "[Feature] "
 ---
 

@@ -8,6 +8,32 @@ namespace UnityFab.Bridge
 {
     internal sealed partial class FabWindow
     {
+        internal static void SetSearchHint(TextField field, string hint)
+        {
+#if UNITY_6000_0_OR_NEWER
+            field.textEdition.placeholder = hint;
+#else
+            // Keep the hint out of the query and let pointer events reach the input.
+            var label = new Label(hint) { pickingMode = PickingMode.Ignore };
+            label.style.position = Position.Absolute;
+            label.style.left = 4;
+            label.style.right = 2;
+            label.style.top = 0;
+            label.style.bottom = 0;
+            label.style.unityTextAlign = TextAnchor.MiddleLeft;
+            label.style.overflow = Overflow.Hidden;
+            label.style.opacity = 0.6f;
+            field.Add(label);
+            bool fieldHasFocus = false;
+            void UpdateHint() => label.style.display = string.IsNullOrEmpty(field.value) && !fieldHasFocus
+                ? DisplayStyle.Flex : DisplayStyle.None;
+            field.RegisterValueChangedCallback(_ => UpdateHint());
+            field.RegisterCallback<FocusInEvent>(_ => { fieldHasFocus = true; UpdateHint(); });
+            field.RegisterCallback<FocusOutEvent>(_ => { fieldHasFocus = false; UpdateHint(); });
+            UpdateHint();
+#endif
+        }
+
         private ToolbarToggle onlineTab;
         private ToolbarToggle localTab;
         private ToolbarMenu settings;

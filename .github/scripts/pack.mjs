@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 
 const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
 assert.equal(manifest.name, 'com.unityfab.bridge')
-assert.equal(manifest.displayName, 'FabBridge')
+assert.equal(manifest.displayName, 'UnityFabBridge')
 assert.equal(manifest.license, 'MIT')
 assert.match(readFileSync('LICENSE', 'utf8'), /^MIT License\r?\n\r?\nCopyright \(c\) 2026 FabBridge contributors\r?\n/)
 if (process.env.GITHUB_REF_TYPE === 'tag') {

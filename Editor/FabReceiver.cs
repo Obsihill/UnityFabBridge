@@ -102,7 +102,7 @@ namespace UnityFab.Bridge
 
                 bool full = received < export.Assets.Count;
                 string feedback = received > 0
-                    ? $"Received {received} FBX file(s) in FabBridge."
+                    ? $"Received {received} FBX file(s) in UnityFabBridge."
                     : "Choose FBX in Fab and export again. Unity did not receive a readable FBX file.";
                 if (full)
                     feedback = "The Unity receive queue is full. Export the remaining assets again.";

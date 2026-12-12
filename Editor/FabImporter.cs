@@ -236,7 +236,11 @@ namespace UnityFab.Bridge
                 {
                     material.SetTexture(hdrp ? "_EmissiveColorMap" : "_EmissionMap", emission);
                     material.SetColor(hdrp ? "_EmissiveColor" : "_EmissionColor", Color.white);
+#if UNITY_7000_0_OR_NEWER
+                    material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmission;
+#else
                     material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+#endif
                 }
                 if (opacity != null)
                 {

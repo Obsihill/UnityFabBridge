@@ -1,27 +1,27 @@
-# FabBridge
+# UnityFabBridge
 
-**v0.3.0 Public Beta** · Unity 6.3 Editor · URP and HDRP
+**v0.4.0 Public Beta** · Unity 2021.2+ Editor · URP and HDRP
 
-Unofficial community extension. Neither Unity Technologies nor Epic Games sponsors or endorses FabBridge.
+Unofficial community extension. Neither Unity Technologies nor Epic Games sponsors or endorses UnityFabBridge.
 
 [한국어 설명서](README.ko.md) · [Changelog](CHANGELOG.md) · [Fab integration notes](Documentation~/FAB.md)
 
-Find Quixel Megascans FBX models, preview them and drag thumbnails directly into Project or Scene. FabBridge builds Lit materials, saves a prefab and can combine multiple mesh qualities into a Unity LODGroup.
+Find Quixel Megascans FBX models, preview them and drag thumbnails directly into Project or Scene. UnityFabBridge builds Lit materials, saves a prefab and can combine multiple mesh qualities into a Unity LODGroup.
 
-![FabBridge in the dark editor theme with a 2K texture limit and LOD 0–3](Documentation~/Images/import-dark.png)
+![UnityFabBridge in the dark editor theme with a 2K texture limit and LOD 0–3](Documentation~/Images/import-dark.png)
 
 ## Install
 
 In Package Manager, choose **Install package from git URL** and paste the versioned URL below.
 
 ```text
-https://github.com/Obsihill/FabBridge.git#v0.3.0
+https://github.com/Obsihill/UnityFabBridge.git#v0.4.0
 ```
 
-1. Open a Unity 6000.3 or later project with URP or HDRP. HDRP requires Linear color space.
-2. In **Window → Package Management → Package Manager**, use **+ → Install package from tarball** and select `com.unityfab.bridge-0.3.0.tgz`. For a source checkout use **Install package from disk** and select the root `package.json`.
+1. Open a Unity 2021.2 or later project with URP or HDRP. HDRP requires Linear color space.
+2. Open **Window → Package Manager** or **Window → Package Management → Package Manager**. For offline installation, select `com.unityfab.bridge-0.4.0.tgz` from the tarball option or select the root `package.json` from disk.
 3. For a Git install, use the URL above instead of the tarball. Git must be on your PATH.
-4. Choose **Window → FabBridge**. If upgrading from Unity Fab Bridge, keep the existing package ID `com.unityfab.bridge` and update its source.
+4. Choose **Window → UnityFabBridge**. To upgrade from FabBridge, replace the URL of the existing `com.unityfab.bridge` entry in `Packages/manifest.json`. Settings and caches are retained.
 
 ## Import a model
 
@@ -36,7 +36,7 @@ https://github.com/Obsihill/FabBridge.git#v0.3.0
 | Raw, High, Medium or Low | Downloads one specified archive. Use **Use source LODs** to keep its own levels or select a native level or range. |
 | Fab LODs | Maps Raw to 0, High to 1, Medium to 2 and Low to 3. Select **All Fab levels**, a range or a single quality. Missing tiers are skipped in groups. Unity numbers the resulting slots from zero. |
 
-![FabBridge in the light editor theme](Documentation~/Images/import-light.png)
+![UnityFabBridge in the light editor theme](Documentation~/Images/import-light.png)
 
 ## Local Library
 
@@ -46,7 +46,8 @@ Use Shift+click or Shift+arrows for a range, Ctrl/Cmd+click to toggle and Ctrl/C
 
 ## Support and known limitations
 
-- Target environment — Windows, Unity 6000.3.9f1, URP or HDRP. Built-in Render Pipeline is unsupported. Other platforms and editor versions have not been verified.
+- Requires Unity 2021.2 or later and URP or HDRP. The Built-in Render Pipeline is unsupported. Earlier releases lack the Project and Scene drop registration API used by this package.
+- [Compatibility checks](Documentation~/Compatibility.md) distinguish compilation against Unity assemblies from tests in a running editor.
 - The source determines available mesh levels and texture detail. A single source mesh cannot produce missing LODs. Check the selected tier and available FBX files if a range is incomplete.
 - If Fab returns HTTP 429, wait for the indicated interval. If availability or license checks fail, open the listing on Fab. Local Library remains available.
 - Epic documents the Agent API for agents. Distribution of this standalone Unity integration has not been confirmed by Epic. See the [terms review](Documentation~/FAB.md).

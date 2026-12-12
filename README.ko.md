@@ -1,8 +1,8 @@
-# FabBridge
+# UnityFabBridge
 
 Unity Technologies 및 Epic Games의 후원이나 인증을 받지 않은 비공식 커뮤니티 확장 도구입니다.
 
-**v0.3.0 Public Beta** · [English](README.md) · [변경 내역](CHANGELOG.md) · [Fab 연동 조건](Documentation~/FAB.md)
+**v0.4.0 Public Beta** · [English](README.md) · [변경 내역](CHANGELOG.md) · [Fab 연동 조건](Documentation~/FAB.md)
 
 ![Unity Dark 테마 설정 화면](Documentation~/Images/import-dark.png)
 
@@ -13,14 +13,14 @@ Fab의 Quixel Megascans 모델과 로컬 FBX를 Unity에서 찾아 미리 보고
 Package Manager에서 **Install package from git URL**을 선택하고 다음 주소를 붙여 넣으세요.
 
 ```text
-https://github.com/Obsihill/FabBridge.git#v0.3.0
+https://github.com/Obsihill/UnityFabBridge.git#v0.4.0
 ```
 
-1. Unity **6.3 이상**의 URP 또는 HDRP 프로젝트를 엽니다. HDRP는 프로젝트의 색 공간을 **Linear**로 설정합니다.
-2. Unity의 **Window → Package Management → Package Manager**에서 **+ → Install package from tarball**을 선택하고 배포용 `.tgz` 파일을 엽니다. 소스 폴더에서 설치하려면 **Install package from disk**에서 `package.json`을 선택합니다.
-3. **Window → FabBridge**를 엽니다.
+1. Unity **2021.2 이상**의 URP 또는 HDRP 프로젝트를 엽니다. HDRP는 프로젝트의 색 공간을 **Linear**로 설정합니다.
+2. **Window → Package Manager** 또는 **Window → Package Management → Package Manager**를 엽니다. 배포 파일로 설치할 때는 **Install package from tarball**에서 `.tgz`를 선택하세요. 소스 폴더에서 설치하려면 **Install package from disk**에서 `package.json`을 선택합니다.
+3. **Window → UnityFabBridge**를 엽니다.
 
-Git 설치 시 **Install package from git URL**에서 저장소의 HTTPS 복제 주소 끝에 `#v0.3.0`을 붙입니다. 기존 Unity Fab Bridge에서 업데이트할 때는 패키지 ID `com.unityfab.bridge`를 유지합니다.
+기존 FabBridge 사용자는 `Packages/manifest.json`에서 `com.unityfab.bridge`의 주소만 위 URL로 변경하세요. 기존 설정과 캐시는 유지됩니다.
 
 ## 에셋 브라우저
 
@@ -86,7 +86,7 @@ Quixel Online의 **Fab** 드롭다운으로 원본 패키지를 고릅니다. **
 ## 다운로드 폴더 라이브러리
 
 1. Fab 웹에서 **Download → FBX**로 받은 ZIP을 다운로드 폴더 안에 풉니다.
-2. Unity의 FabBridge에서 **Folder…**를 눌러 해당 폴더를 등록합니다. 등록한 경로는 다시 열어도 기억하며, 하위 폴더에 추가되거나 삭제된 FBX도 자동으로 목록에 반영합니다.
+2. Unity의 UnityFabBridge에서 **Folder…**를 눌러 해당 폴더를 등록합니다. 등록한 경로는 다시 열어도 기억하며, 하위 폴더에 추가되거나 삭제된 FBX도 자동으로 목록에 반영합니다.
 3. **All types**, **All tags**, 키워드 검색을 조합해 찾습니다. Fab JSON이 FBX의 파일명이나 에셋 ID와 매칭되면 이름, 종류, 태그를 읽습니다. JSON에 종류가 없으면 첫 번째 하위 폴더 이름을 사용하고, 하위 폴더 이름은 태그로도 검색할 수 있습니다.
 4. 썸네일을 클릭하면 모델을 미리 볼 수 있고, 썸네일을 직접 끌어 Project 또는 Scene으로 가져올 수 있습니다. **Search Fab**은 입력한 키워드로 기본 브라우저에서 Fab 검색을 엽니다.
 
@@ -96,12 +96,13 @@ Quixel Online의 **Fab** 드롭다운으로 원본 패키지를 고릅니다. **
 
 ## 지원 범위와 알려진 제한
 
-- Windows용 Unity 6000.3.9f1과 URP·HDRP를 기준으로 검증했습니다. Built-in 렌더 파이프라인은 지원하지 않으며 다른 OS와 에디터 버전은 검증하지 않았습니다.
+- Unity 2021.2 이상과 URP 또는 HDRP가 필요합니다. Built-in은 지원하지 않습니다. 2021.1 이하에는 이 패키지가 사용하는 Project·Scene 드롭 등록 API가 없습니다.
+- [버전별 검증 범위](Documentation~/Compatibility.md)에서 참조 DLL 컴파일과 실제 에디터 테스트를 구분해 확인할 수 있습니다.
 - 원본에 없는 LOD나 텍스처 디테일은 생성하지 않습니다. LOD가 부족하면 선택한 품질과 제공되는 FBX를 확인하세요.
 - HTTP 429가 발생하면 안내된 시간만큼 기다리세요. 상품이나 라이선스 확인이 실패하면 Fab에서 확인하세요. 로컬 라이브러리는 계속 사용할 수 있습니다.
 - Epic의 Agent API 문서는 에이전트를 대상으로 합니다. 독립 Unity 플러그인 공개 배포에 대한 Epic의 확인은 받지 않았습니다. [약관 검토 내용](Documentation~/FAB.md)
 
-온라인 기능은 실험 단계인 Fab Agent API를 이용합니다. 라이선스 정보가 없거나 지원하지 않는 계약인 경우 다운로드를 중단합니다. 유료 상품과 별도 계약은 Fab에서 확인하세요. 코드에는 [MIT 라이선스](LICENSE)가 적용되며 Fab 콘텐츠의 권리는 각 상품 약관을 따릅니다. FabBridge는 Unity Technologies 및 Epic Games와 독립적으로 개발한 도구입니다.
+온라인 기능은 실험 단계인 Fab Agent API를 이용합니다. 라이선스 정보가 없거나 지원하지 않는 계약인 경우 다운로드를 중단합니다. 유료 상품과 별도 계약은 Fab에서 확인하세요. 코드에는 [MIT 라이선스](LICENSE)가 적용되며 Fab 콘텐츠의 권리는 각 상품 약관을 따릅니다. UnityFabBridge는 Unity Technologies 및 Epic Games와 독립적으로 개발한 도구입니다.
 
 - 모델별로 원본 FBX, 텍스처, Lit 머티리얼과 프리팹을 저장합니다. Quixel Online에서 같은 에셋을 같은 파이프라인, 해상도 및 LOD 설정으로 드롭하면 Unity를 다시 열어도 기존 프리팹을 재사용합니다. Project 드롭은 지정한 폴더를 기준으로 하고, Scene 드롭은 프로젝트에서 일치하는 프리팹을 찾습니다. 이전 버전에서 만든 프리팹은 일치하는 임포트 기록이 남아 있을 때 재사용 정보가 추가됩니다.
 - Base Color, Normal, Metallic, Roughness 또는 Smoothness, AO, Opacity의 알파 컷아웃, Emission을 처리합니다. Launcher의 맵 정보와 노멀 반전 플래그를 우선 사용합니다. ORM 텍스처의 R/G/B는 AO/Roughness/Metallic으로 읽습니다.

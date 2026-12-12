@@ -18,6 +18,6 @@ jobs:
       - run: node .github/scripts/pack.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: FabBridge-UPM
+          name: UnityFabBridge-UPM
           path: dist/com.unityfab.bridge-*.tgz*
           if-no-files-found: error

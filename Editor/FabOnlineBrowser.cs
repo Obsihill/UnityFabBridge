@@ -80,7 +80,7 @@ namespace UnityFab.Bridge
             if (text != null)
             {
                 text.maxLength = 500;
-                text.textEdition.placeholder = "Search Quixel models";
+                FabWindow.SetSearchHint(text, "Search Quixel models");
             }
             SearchField.RegisterValueChangedCallback(_ =>
             {

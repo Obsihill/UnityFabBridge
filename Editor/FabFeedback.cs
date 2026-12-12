@@ -11,7 +11,7 @@ namespace UnityFab.Bridge
         private readonly Label message = new Label().WithClass("fab-status-message");
         private readonly Button actionButton;
         private readonly Button closeButton;
-        private readonly ProgressBar progress = new ProgressBar { lowValue = 0, highValue = 100 };
+        private readonly ProgressBar progress = new ProgressBar();
         private readonly Image icon = new Image().WithClass("fab-status-icon");
         private Action action;
 
@@ -28,7 +28,7 @@ namespace UnityFab.Bridge
             View.Add(progress);
             View.style.display = DisplayStyle.None;
             message.RegisterCallback<ClickEvent>(_ =>
-                EditorUtility.DisplayDialog("FabBridge", message.tooltip, "OK"));
+                EditorUtility.DisplayDialog("UnityFabBridge", message.tooltip, "OK"));
         }
 
         public void Show(string text, HelpBoxMessageType type = HelpBoxMessageType.Info, string button = null,

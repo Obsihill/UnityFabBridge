@@ -41,8 +41,32 @@ namespace UnityFab.Bridge
                 ?? throw new IOException($"Unity cannot import {Path.GetFileName(map.Path)} as a texture.");
             if (normal)
             {
+#if UNITY_2022_2_OR_NEWER
                 importer.textureType = TextureImporterType.NormalMap;
                 importer.flipGreenChannel = map.FlipNormalGreen;
+#else
+                if (map.FlipNormalGreen)
+                {
+                    // Older importers cannot invert Y. Bake it into a new project-local PNG.
+                    importer.textureType = TextureImporterType.Default;
+                    importer.sRGBTexture = false;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.maxTextureSize = textureLimit;
+                    importer.isReadable = true;
+                    importer.SaveAndReimport();
+                    var source = AssetDatabase.LoadAssetAtPath<Texture2D>(destination);
+                    var pixels = source.GetPixels32();
+                    FlipGreen(pixels);
+                    var converted = SavePacked(filename + "_UnityNormal",
+                        new Vector2Int(source.width, source.height), pixels, false, true);
+                    if (!converted)
+                        throw new IOException($"Could not convert normal map {filename}.");
+                    AssetDatabase.DeleteAsset(destination);
+                    textures.Add(key, converted);
+                    return converted;
+                }
+                importer.textureType = TextureImporterType.NormalMap;
+#endif
             }
             importer.sRGBTexture = srgb;
             importer.maxTextureSize = textureLimit;
@@ -138,7 +162,13 @@ namespace UnityFab.Bridge
             return new Vector2Int(width, height);
         }
 
-        private Texture2D SavePacked(string name, Vector2Int size, Color32[] pixels, bool srgb)
+        internal static void FlipGreen(Color32[] pixels)
+        {
+            for (int i = 0; i < pixels.Length; i++)
+                pixels[i].g = (byte)(255 - pixels[i].g);
+        }
+
+        private Texture2D SavePacked(string name, Vector2Int size, Color32[] pixels, bool srgb, bool normal = false)
         {
             string path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/{name}.png");
             var image = new Texture2D(size.x, size.y, TextureFormat.RGBA32, false, !srgb);
@@ -151,6 +181,8 @@ namespace UnityFab.Bridge
             finally { Object.DestroyImmediate(image); }
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (normal)
+                importer.textureType = TextureImporterType.NormalMap;
             importer.sRGBTexture = srgb;
             importer.alphaIsTransparency = srgb;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;

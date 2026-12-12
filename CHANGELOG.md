@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — Public Beta
+
+- Renamed FabBridge to UnityFabBridge. The package ID and saved settings remain unchanged.
+- Lowered the UPM minimum to 2021.2 and added compatibility paths for drag handlers, search hints, progress indicators and normal maps.
+- Added a normal conversion test and editor version detection for the Windows test runner.
+
 ## 0.3.0 — Public Beta · 2026-12-13
 
 - Confirmed MIT licensing for the source and added bug report and feature request templates.

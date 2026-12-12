@@ -101,17 +101,17 @@ namespace UnityFab.Bridge
         private VisualElement detail;
         private IMGUIContainer preview;
 
-        [MenuItem("Window/FabBridge")]
+        [MenuItem("Window/UnityFabBridge")]
         public static void Open()
         {
             var window = GetWindow<FabWindow>();
-            window.titleContent = new GUIContent("FabBridge");
+            window.titleContent = new GUIContent("UnityFabBridge");
             window.Show();
         }
 
         private void OnEnable()
         {
-            titleContent = new GUIContent("FabBridge");
+            titleContent = new GUIContent("UnityFabBridge");
             minSize = new Vector2(260, 240);
             port = EditorPrefs.GetInt(PortKey, FabProtocol.DefaultPort);
             folderLibrary.SetFolder(EditorPrefs.GetString(FolderKey, ""));
@@ -258,7 +258,7 @@ namespace UnityFab.Bridge
                 tooltip = "Search names, filenames, types and tags" }.WithClass("fab-search");
             var searchText = localSearch.Q<TextField>();
             if (searchText != null)
-                searchText.textEdition.placeholder = "Search library";
+                SetSearchHint(searchText, "Search library");
             localSearch.RegisterValueChangedCallback(change =>
             {
                 search = change.newValue;
@@ -483,7 +483,7 @@ namespace UnityFab.Bridge
                 if (paths != null)
                     removedAssets.UnionWith(paths.Where(path => !string.IsNullOrEmpty(path)));
             }
-            catch (JsonException exception) { Debug.LogWarning($"FabBridge could not read removed library assets. {exception.Message}"); }
+            catch (JsonException exception) { Debug.LogWarning($"UnityFabBridge could not read removed library assets. {exception.Message}"); }
         }
 
         private void SaveRemovedAssets() => EditorPrefs.SetString(RemovedAssetsKey, JsonConvert.SerializeObject(removedAssets));
@@ -895,7 +895,7 @@ namespace UnityFab.Bridge
                     // Synchronous AssetDatabase calls can block normal panel repaints on large models.
                     if (EditorApplication.timeSinceStartup - started > 0.35 && !Application.isBatchMode)
                     {
-                        EditorUtility.DisplayProgressBar("FabBridge", $"{phase} · {asset.Title}", fraction);
+                        EditorUtility.DisplayProgressBar("UnityFabBridge", $"{phase} · {asset.Title}", fraction);
                         progressShown = true;
                     }
                 }

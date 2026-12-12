@@ -6,6 +6,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
+#if UNITY_6000_3_OR_NEWER
+using ProjectDropId = UnityEngine.EntityId;
+#else
+using ProjectDropId = System.Int32;
+#endif
 
 namespace UnityFab.Bridge
 {
@@ -16,12 +21,22 @@ namespace UnityFab.Bridge
 
         static FabDrop()
         {
+#if UNITY_6000_3_OR_NEWER
             DragAndDrop.AddDropHandlerV2(ProjectDrop);
             DragAndDrop.AddDropHandlerV2(SceneDrop);
+#else
+            DragAndDrop.AddDropHandler(ProjectDrop);
+            DragAndDrop.AddDropHandler(SceneDrop);
+#endif
             AssemblyReloadEvents.beforeAssemblyReload += () =>
             {
+#if UNITY_6000_3_OR_NEWER
                 DragAndDrop.RemoveDropHandlerV2(ProjectDrop);
                 DragAndDrop.RemoveDropHandlerV2(SceneDrop);
+#else
+                DragAndDrop.RemoveDropHandler(ProjectDrop);
+                DragAndDrop.RemoveDropHandler(SceneDrop);
+#endif
             };
         }
 
@@ -93,7 +108,7 @@ namespace UnityFab.Bridge
             DragAndDrop.StartDrag(title);
         }
 
-        private static DragAndDropVisualMode ProjectDrop(EntityId id, string path, bool perform)
+        private static DragAndDropVisualMode ProjectDrop(ProjectDropId id, string path, bool perform)
         {
             if (DragAndDrop.GetGenericData(DragKey) is not Drag drag || !drag.Window)
                 return DragAndDropVisualMode.None;
