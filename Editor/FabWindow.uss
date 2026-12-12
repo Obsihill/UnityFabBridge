@@ -1,0 +1,253 @@
+/* Keep fonts, font sizes, control states and toolbars on the active Editor theme. */
+.fab-window {
+    flex-grow: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: var(--unity-colors-default-background);
+    color: var(--unity-colors-default-text);
+}
+
+.fab-controls, .fab-options, .fab-status, .fab-paging {
+    flex-shrink: 0;
+}
+
+.fab-row, .fab-tag-bar, .fab-actions, .fab-import-options, .fab-grid-row, .fab-paging {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+}
+
+.fab-row, .fab-tag-bar, .fab-actions {
+    padding: 1px 3px;
+    flex-shrink: 0;
+}
+
+.fab-fill, .fab-status-message, .fab-search, .fab-asset-title {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.fab-pipeline, .fab-count {
+    align-self: center;
+    margin: 0 6px;
+}
+
+.fab-narrow .fab-pipeline, .fab-narrow .fab-count {
+    margin: 0 3px;
+}
+
+.fab-size {
+    width: 134px;
+    align-self: center;
+    flex-shrink: 1;
+    min-width: 50px;
+    margin: 0 6px;
+}
+
+.fab-compact .fab-size { width: 104px; }
+.fab-narrow .fab-size { width: 84px; }
+.fab-paging { align-self: stretch; }
+.fab-paging .unity-toolbar-button { min-width: 28px; -unity-text-align: middle-center; }
+
+.fab-tag-bar {
+    padding: 2px 3px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+}
+
+.fab-tag, .fab-more {
+    min-width: 0;
+    flex-shrink: 0;
+    margin: 0 1px;
+    padding: 1px 7px;
+    border-radius: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fab-more {
+    flex-shrink: 1;
+    min-width: 48px;
+}
+
+.fab-active, .fab-active:hover {
+    background-color: var(--unity-colors-highlight-background);
+    color: white;
+    -unity-font-style: bold;
+}
+
+.fab-options {
+    margin: 0;
+    padding: 1px 5px;
+    border-bottom-color: var(--unity-colors-default-border);
+    border-bottom-width: 1px;
+}
+
+.fab-options > .unity-foldout__toggle {
+    min-height: 20px;
+    margin-left: 0;
+}
+
+.fab-options > .unity-foldout__content { margin-left: 0; }
+.fab-import-options { flex-wrap: wrap; }
+.fab-import-option {
+    flex-grow: 1;
+    flex-basis: 148px;
+    min-width: 0;
+    margin: 2px;
+}
+
+#fab-import-lod-start, #fab-import-lod-end { flex-basis: 92px; }
+.fab-level-hint { margin: 1px 4px 3px 4px; font-size: 11px; white-space: normal; }
+.fab-shallow .fab-level-hint { display: none; }
+.fab-narrow #fab-download-source, .fab-narrow #fab-import-texture-size { flex-basis: 112px; }
+.fab-narrow #fab-download-source { flex-basis: 118px; }
+
+.fab-split, .fab-catalog, .fab-grid, .fab-detail {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-basis: 0;
+}
+
+.fab-split { overflow: hidden; }
+.fab-split > .unity-two-pane-split-view__content-container > .fab-catalog {
+    min-width: 168px;
+    min-height: 72px;
+}
+
+.fab-inspector {
+    min-width: 210px;
+    min-height: 130px;
+    border-left-color: var(--unity-colors-default-border);
+    border-left-width: 1px;
+}
+
+.fab-stacked .fab-inspector {
+    border-left-width: 0;
+    border-top-color: var(--unity-colors-default-border);
+    border-top-width: 1px;
+}
+
+.fab-grid-row {
+    align-items: stretch;
+    flex-grow: 1;
+    padding: 1px 2px;
+}
+
+.fab-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    align-items: stretch;
+    margin: 2px;
+    padding: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.fab-card:hover { background-color: var(--unity-colors-highlight-background-hover); }
+.fab-card-selected, .fab-card-selected:hover {
+    background-color: var(--unity-colors-highlight-background);
+    color: white;
+}
+
+.fab-card-image {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    min-width: 0;
+    border-radius: 2px;
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.fab-card-title, .fab-card-category, .fab-folder, .fab-detail-copy, .fab-asset-title,
+.fab-asset-tags, .fab-status-message, .fab-fill, .fab-import-option .unity-popup-field__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.fab-card-title, .fab-card-category {
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0 1px;
+    flex-shrink: 0;
+}
+
+.fab-card-title { margin-top: 3px; }
+.fab-card-category, .fab-folder, .fab-asset-tags { font-size: 11px; opacity: 0.8; }
+.fab-card-selected .fab-card-title, .fab-card-selected .fab-card-category { color: white; }
+.fab-folder { margin: 0 6px 2px 6px; }
+.fab-library-message { white-space: normal; margin: 8px; }
+
+.fab-badge {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 17px;
+    height: 17px;
+    border-radius: 2px;
+    background-color: var(--unity-colors-default-background);
+}
+
+.fab-list-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 3px;
+    margin: 0 2px;
+}
+
+.fab-list-item .fab-card-image {
+    flex-grow: 0;
+    flex-basis: 20px;
+    height: 20px;
+    margin-right: 5px;
+}
+
+.fab-list-item .fab-card-title {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 5px 0 0;
+    -unity-text-align: middle-left;
+}
+
+.fab-list-item .fab-card-category {
+    width: 32%;
+    max-width: 130px;
+    flex-shrink: 0;
+    margin-right: 4px;
+    -unity-text-align: middle-right;
+}
+.fab-list-item .fab-badge { position: relative; right: auto; top: auto; }
+
+.fab-detail { padding: 4px; }
+.fab-asset-title { -unity-font-style: bold; }
+.fab-close { width: 21px; padding: 0; margin-left: 3px; }
+.fab-detail-copy, .fab-asset-tags { margin: 0 5px 2px 5px; }
+.fab-preview {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
+    min-width: 0;
+    margin: 3px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+.fab-actions { flex-wrap: wrap; }
+.fab-actions > .unity-button { min-width: 84px; }
+.fab-short .fab-inspector,
+.fab-short > .unity-two-pane-split-view__content-container > .fab-catalog { min-height: 0; }
+.fab-short .fab-asset-tags, .fab-short .fab-detail-copy { display: none; }
+.fab-short .fab-actions { flex-wrap: nowrap; }
+.fab-short .fab-actions > .unity-button { min-width: 0; }
+.fab-status {
+    border-top-width: 1px;
+    border-top-color: var(--unity-colors-default-border);
+}
+.fab-status-icon { width: 16px; height: 16px; margin-right: 3px; }
+.fab-status-message { margin-left: 2px; }
+.fab-status .unity-progress-bar { margin: 0 4px 3px 4px; height: 6px; }

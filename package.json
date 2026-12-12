@@ -1,0 +1,17 @@
+{
+  "name": "com.unityfab.bridge",
+  "version": "0.3.0",
+  "license": "MIT",
+  "displayName": "FabBridge",
+  "description": "Browse Quixel Megascans, preview FBX models and drop URP or HDRP Lit prefabs into Unity projects.",
+  "unity": "6000.3",
+  "keywords": ["fab", "fbx", "urp", "hdrp", "importer"],
+  "files": ["Editor", "Editor.meta", "Tests", "Tests.meta", "README.md", "README.md.meta", "README.ko.md", "README.ko.md.meta", "LICENSE", "LICENSE.meta", "CHANGELOG.md", "CHANGELOG.md.meta", "Documentation~", "package.json.meta"],
+  "dependencies": {
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  }
+}

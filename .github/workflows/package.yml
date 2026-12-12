@@ -1,0 +1,23 @@
+name: Verify and package
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/pack.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FabBridge-UPM
+          path: dist/com.unityfab.bridge-*.tgz*
+          if-no-files-found: error

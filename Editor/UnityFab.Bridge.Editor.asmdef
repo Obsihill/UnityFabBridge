@@ -1,0 +1,5 @@
+{
+  "name": "UnityFab.Bridge.Editor",
+  "rootNamespace": "UnityFab.Bridge",
+  "includePlatforms": ["Editor"]
+}

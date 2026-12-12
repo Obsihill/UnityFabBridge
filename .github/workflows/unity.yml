@@ -1,0 +1,24 @@
+name: Unity EditMode
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  tests:
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.FABBRIDGE_UNITY_CI == 'true')
+    runs-on: [self-hosted, Windows, fabbridge-unity]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/pack.mjs
+      - shell: pwsh
+        run: ./.github/scripts/test.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EditMode
+          path: dist/EditMode.xml
